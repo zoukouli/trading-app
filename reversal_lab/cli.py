@@ -175,6 +175,29 @@ def cmd_synth(args) -> None:
     print(f"Wrote {len(df)} bars to {args.out}")
 
 
+def cmd_nb_download(args) -> None:
+    from .noise_band.data import download_databento
+
+    p = download_databento(args.symbol, args.start, args.end, args.out, args.dataset, args.max_cost)
+    print(f"Wrote {p}")
+
+
+def cmd_nb_report(args) -> None:
+    from .data.loaders import load_csv
+    from .noise_band.data import synthetic_qqq
+    from .noise_band.evaluate import full_report
+
+    if args.synthetic:
+        bars, source = synthetic_qqq(years=args.years), f"synthetic random walk ({args.years:g} years)"
+    else:
+        bars, _ = load_csv(args.data)
+        source = f"{args.data}"
+    params = json.loads(args.params) if args.params else None
+    r = full_report(bars, args.out, source, args.ledger, params, args.reps)
+    print(json.dumps({k: r[k] for k in ("trades", "baseline_p", "oos_baseline_p", "trail_fired_share")}, indent=2))
+    print(f"Report: {Path(args.out) / 'report.md'}")
+
+
 def main(argv=None) -> None:
     p = argparse.ArgumentParser(prog="reversal_lab", description=__doc__,
                                 formatter_class=argparse.RawDescriptionHelpFormatter)
@@ -216,6 +239,18 @@ def main(argv=None) -> None:
     sp.add_argument("--days", type=int, default=800); sp.add_argument("--seed", type=int, default=7)
     sp.add_argument("--timeframe", default="5min"); sp.add_argument("--out", default="data/raw/synthetic_5m.csv")
     sp.set_defaults(fn=cmd_synth)
+
+    sp = sub.add_parser("nb-download", help="QQQ 1-minute bars from Databento (checks cost first)")
+    sp.add_argument("--symbol", default="QQQ"); sp.add_argument("--start", default="2021-11-01")
+    sp.add_argument("--end", default="2026-11-01"); sp.add_argument("--dataset", default="XNAS.ITCH")
+    sp.add_argument("--max-cost", type=float, default=5.0); sp.add_argument("--out", default="data/raw/QQQ_1m_databento.csv")
+    sp.set_defaults(fn=cmd_nb_download)
+    sp = sub.add_parser("nb-report", help="QQQ opening-range + noise-band strategy report")
+    sp.add_argument("--data", default="data/raw/QQQ_1m_databento.csv"); sp.add_argument("--synthetic", action="store_true")
+    sp.add_argument("--years", type=float, default=5); sp.add_argument("--params", help="JSON overrides of noise_band DEFAULTS")
+    sp.add_argument("--reps", type=int, default=1000); sp.add_argument("--out", default="reports/noise_band")
+    sp.add_argument("--ledger", default="experiments/noise_band_ledger.jsonl")
+    sp.set_defaults(fn=cmd_nb_report)
 
     args = p.parse_args(argv)
     args.fn(args)

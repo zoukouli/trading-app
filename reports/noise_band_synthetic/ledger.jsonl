@@ -1,0 +1,8 @@
+{"ts": "2026-11-27T11:41:54+00:00", "data_fp": "477fc429d1e6", "segment": "full_literal", "strategy_hash": "noise_band_literal", "params": {}, "trades": 635, "expectancy_R": 0.014790563096218987}
+{"ts": "2026-11-27T11:42:05+00:00", "data_fp": "477fc429d1e6", "segment": "in_sample", "strategy_hash": "noise_band:{}", "params": {}, "trades": 380, "expectancy_R": 0.05383493745100202}
+{"ts": "2026-11-27T11:42:06+00:00", "data_fp": "477fc429d1e6", "segment": "in_sample", "strategy_hash": "noise_band:{\"trail_activate_atr\": 1.0}", "params": {"trail_activate_atr": 1.0}, "trades": 380, "expectancy_R": 0.058956594382132986}
+{"ts": "2026-11-27T11:42:06+00:00", "data_fp": "477fc429d1e6", "segment": "in_sample", "strategy_hash": "noise_band:{\"trail_activate_atr\": 0.5}", "params": {"trail_activate_atr": 0.5}, "trades": 380, "expectancy_R": 0.06022948441221086}
+{"ts": "2026-11-27T11:42:06+00:00", "data_fp": "477fc429d1e6", "segment": "in_sample", "strategy_hash": "noise_band:{\"gap_adjust\": true}", "params": {"gap_adjust": true}, "trades": 322, "expectancy_R": 0.07019763535275163}
+{"ts": "2026-11-27T11:42:06+00:00", "data_fp": "477fc429d1e6", "segment": "in_sample", "strategy_hash": "noise_band:{\"require_vwap\": false}", "params": {"require_vwap": false}, "trades": 380, "expectancy_R": 0.05383493745100202}
+{"ts": "2026-11-27T11:42:06+00:00", "data_fp": "477fc429d1e6", "segment": "in_sample", "strategy_hash": "noise_band:{\"require_range\": false}", "params": {"require_range": false}, "trades": 575, "expectancy_R": 0.08249727450013776}
+{"ts": "2026-11-27T11:42:06+00:00", "data_fp": "477fc429d1e6", "segment": "oos", "strategy_hash": "noise_band_literal", "params": {}, "trades": 255, "expectancy_R": -0.043393210452085135}

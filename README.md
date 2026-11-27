@@ -303,3 +303,58 @@ What it demonstrates:
 * Forex VWAP would rely on tick volume only (no centralised volume).
 * The walk-forward grid is small (18 combinations) to keep run time down. Widen it
   in `evaluation.grid` knowing that the ledger counts every combination.
+
+---
+
+## Appendix: QQQ opening range + noise band strategy (`reversal_lab/noise_band/`)
+
+A second, unrelated strategy, from a social-media post. It is a **momentum
+breakout**, the opposite philosophy to the reversal strategy above. The noise
+band resembles the "noise area" in Zarattini, Aziz & Barbon (2024), *Beat the
+Market: An Effective Intraday Momentum Strategy for S&P500 ETF (SPY)*. I could
+not access the paper from this environment, so its details are not used here.
+
+**Rules as implemented** (all in `noise_band/strategy.py` `DEFAULTS`):
+1. Opening range = high/low of the 1-minute bars 9:30–9:44 (known at 9:45).
+2. Noise band half-width at minute *m* = 1.25 × mean over the **previous** 20
+   sessions of |close(*m*) / open − 1|; bands = today's open × (1 ± width).
+   `gap_adjust: true` uses max/min(open, previous close) instead.
+3. Decisions at the closes of 10:00, 10:10, … 14:00 (New York time).
+4. **Puts** if close < range low − 0.3 × ATR, < lower band and < VWAP; **calls**
+   mirrored. ATR = mean true range of the previous 5 regular-hours sessions.
+5. One trade a day, filled at the next 1-minute open.
+6. Trailing exit: once the gain on QQQ reaches 4 × ATR, exit at the next open if
+   the gain falls to half of its best. Otherwise exit at the 15:45 open. **No
+   stop-loss** (none in the post).
+
+**Ambiguities, tested as labelled sensitivity checks:**
+* "Up 4 ATR": read literally (4 × the 5-day *daily* ATR on QQQ), the trail
+  practically never fires, so trades close at 15:45. 1 ATR and 0.5 ATR readings
+  are also reported.
+* Gap-adjusted bands. Dropping the VWAP filter, or the opening-range filter,
+  shows which conditions actually matter.
+
+**Options:** results are computed on QQQ shares (exact). An **approximate**
+overlay prices an at-the-money option (default 7 days to expiry) with
+Black-Scholes, using IV = 1.1 × trailing 20-day realised volatility held
+constant through the day, plus a $0.03 half-spread each way. Real options data
+would be needed for a real answer.
+
+**Data:** `python -m reversal_lab nb-download` gets QQQ 1-minute bars from Databento (`XNAS.ITCH`,
+Nasdaq-only volume, so VWAP is a proxy). It prints the quoted cost and refuses
+above `--max-cost` (US$5 default). The API key is a network secret in the
+`trading-app` cloud environment. Then `python -m reversal_lab nb-report`.
+
+**Evaluation:** whole-period results by side; per-year table; first 60% vs last
+40% of sessions; random-entry baseline (1,000 reps: same direction, a random
+check time on a random day, same exits and costs); sensitivity table (first
+period only, logged in `experiments/noise_band_ledger.jsonl`).
+
+**Synthetic negative control** (`reports/noise_band_synthetic/report.md`, 5 years of random-walk
+1-minute bars): 635 trades, +0.015% per trade (95% CI −0.09 to +0.12),
+random-entry p = 0.31, so no edge is found where none exists. The options
+overlay loses ~2% per trade from time decay and spread even with zero edge.
+
+Tests: `tests/test_noise_band.py` (truncation and future-perturbation
+look-ahead checks, a hand-built breakdown day, the trailing rule, costs, and
+Databento parsing).

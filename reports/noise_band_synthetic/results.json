@@ -1,0 +1,55 @@
+{
+  "source": "synthetic random walk (5 years)",
+  "days": 1260,
+  "first_day": "2021-11-01",
+  "last_day": "2026-08-28",
+  "trades": 635,
+  "combined": {
+    "trades": 635,
+    "win_rate": 0.5055118110236221,
+    "win_rate_ci_low": 0.4667087103850994,
+    "win_rate_ci_high": 0.5442486248076698,
+    "avg_win_R": 0.9931866714452107,
+    "avg_loss_R": -0.9854169234643745,
+    "expectancy_R": 0.014790563096218987,
+    "expectancy_ci_low": -0.0902877974677606,
+    "expectancy_ci_high": 0.12019812780527478,
+    "total_R": 9.392007566099057,
+    "profit_factor": 1.0303534995280765,
+    "max_drawdown_R": 31.026988773554443,
+    "longest_losing_streak": 11,
+    "avg_cost_R": 0.008394821366709299,
+    "expectancy_before_costs_R": 0.023185384462928282,
+    "sufficient_evidence": true
+  },
+  "options_approx": {
+    "trades": 635,
+    "win_rate": 0.4125984251968504,
+    "win_rate_ci_low": 0.3749450303158538,
+    "win_rate_ci_high": 0.451302940198807,
+    "avg_win_R": 34.30245254234244,
+    "avg_loss_R": -28.373463377844644,
+    "expectancy_R": -2.513479171405249,
+    "expectancy_ci_low": -5.59249131437587,
+    "expectancy_ci_high": 0.69073288126728,
+    "total_R": -1596.059273842333,
+    "profit_factor": 0.8491908009445966,
+    "max_drawdown_R": 1957.1111748983462,
+    "longest_losing_streak": 11,
+    "avg_cost_R": 0.0,
+    "expectancy_before_costs_R": -2.513479171405249,
+    "sufficient_evidence": true
+  },
+  "baseline_p": {
+    "Calls": 0.4005994005994006,
+    "Puts": 0.32867132867132864,
+    "Combined": 0.3146853146853147
+  },
+  "oos_baseline_p": {
+    "Calls": 0.22877122877122877,
+    "Puts": 0.906093906093906,
+    "Combined": 0.6853146853146853
+  },
+  "trail_fired_share": 0.0,
+  "is_cut_date": "2024-09-24"
+}

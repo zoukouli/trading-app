@@ -212,3 +212,4 @@ data/raw/*
 paper_logs/
 reports/*
 !reports/sample/
+!reports/noise_band_synthetic/
