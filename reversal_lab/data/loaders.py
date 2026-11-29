@@ -29,7 +29,7 @@ def _parse_time(col: pd.Series, tz: str) -> pd.DatetimeIndex:
         v = col.astype("int64")
         # Pick the unit from magnitude: s (~1e9), ms (~1e12), us (~1e15).
         mx = v.abs().max()
-        unit = "s" if mx < 1e11 else "ms" if mx < 1e14 else "us"
+        unit = "s" if mx < 1e11 else "ms" if mx < 1e14 else "us" if mx < 1e17 else "ns"
         return pd.DatetimeIndex(pd.to_datetime(v, unit=unit, utc=True)).as_unit("ns")
     parsed = pd.to_datetime(col, utc=False, format="mixed")
     idx = pd.DatetimeIndex(parsed)
