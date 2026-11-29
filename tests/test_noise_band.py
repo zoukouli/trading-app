@@ -154,3 +154,13 @@ def test_parse_databento_csv():
     assert len(df) == 2 and df.index[0] == pd.Timestamp("2024-01-02 14:30", tz="UTC")
     dm_ = to_day_matrix(df)
     assert dm_.close[0, 0] == 402.3 and dm_.close[0, 1] == 402.2  # 14:30 UTC = 9:30 New York
+
+
+def test_databento_portal_csv_loads(tmp_path):
+    from reversal_lab.data.loaders import load_csv
+
+    raw = ("ts_event,rtype,publisher_id,instrument_id,open,high,low,close,volume,symbol\n"
+           "1704205800000000000,33,2,1,402100000000,402500000000,401900000000,402300000000,12000,QQQ\n")
+    (tmp_path / "q.csv").write_text(raw)
+    df, _ = load_csv(tmp_path / "q.csv")
+    assert df.index[0] == pd.Timestamp("2024-01-02 14:30", tz="UTC") and df["close"].iloc[0] == 402.3

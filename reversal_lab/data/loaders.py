@@ -21,7 +21,7 @@ import numpy as np
 import pandas as pd
 
 OHLCV = ["open", "high", "low", "close", "volume"]
-_TIME_CANDIDATES = ("time", "timestamp", "datetime", "date", "open_time", "open time")
+_TIME_CANDIDATES = ("time", "timestamp", "datetime", "date", "open_time", "open time", "ts_event")
 
 
 def _parse_time(col: pd.Series, tz: str) -> pd.DatetimeIndex:
@@ -53,6 +53,9 @@ def read_ohlcv_csv(path: str | Path, tz: str = "UTC") -> pd.DataFrame:
         df[c] = pd.to_numeric(raw[c], errors="coerce").to_numpy()
     # TradingView FX exports may have no volume; crypto exports call it "Volume".
     df["volume"] = pd.to_numeric(raw["volume"], errors="coerce").to_numpy() if "volume" in raw else np.nan
+    # Databento CSVs exported without "pretty prices" store prices as integers x 1e9.
+    if tcol == "ts_event" and df["close"].median() > 1e6:
+        df[OHLCV[:4]] = df[OHLCV[:4]] / 1e9
     df.index.name = "time"
     return df
 
